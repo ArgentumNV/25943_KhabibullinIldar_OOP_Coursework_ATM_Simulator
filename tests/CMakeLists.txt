@@ -11,10 +11,7 @@ endif()
 add_executable(atm_tests
     AccountTests.cpp
     TransactionTests.cpp
-    ${PROJECT_SOURCE_DIR}/src/domain/Account.cpp     
-    ${PROJECT_SOURCE_DIR}/src/domain/Transaction.cpp
-    ${PROJECT_SOURCE_DIR}/src/domain/DepositTransaction.cpp
-    ${PROJECT_SOURCE_DIR}/src/domain/WithdrawTransaction.cpp
+    FactoryTests.cpp
 )
 
 target_include_directories(atm_tests PRIVATE
@@ -22,6 +19,8 @@ target_include_directories(atm_tests PRIVATE
 )
 
 target_link_libraries(atm_tests PRIVATE
+    atm_factories
+    atm_domain
     GTest::gtest_main
 )
 
