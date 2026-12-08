@@ -1,4 +1,3 @@
-#--- Проект ---
 PROJECT_NAME           = "ATM Simulator"
 PROJECT_NUMBER         = 1.0
 OUTPUT_DIRECTORY       = ./docs
@@ -19,7 +18,6 @@ OPTIMIZE_OUTPUT_FOR_C  = NO
 
 
 GENERATE_HTML          = YES
-GENERATE_LATEX         = NO
 
 
 HAVE_DOT               = YES
