@@ -10,7 +10,11 @@ endif()
 
 add_executable(atm_tests
     AccountTests.cpp
+    TransactionTests.cpp
     ${PROJECT_SOURCE_DIR}/src/domain/Account.cpp     
+    ${PROJECT_SOURCE_DIR}/src/domain/Transaction.cpp
+    ${PROJECT_SOURCE_DIR}/src/domain/DepositTransaction.cpp
+    ${PROJECT_SOURCE_DIR}/src/domain/WithdrawTransaction.cpp
 )
 
 target_include_directories(atm_tests PRIVATE
