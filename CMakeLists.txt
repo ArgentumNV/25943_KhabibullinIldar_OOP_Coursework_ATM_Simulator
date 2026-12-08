@@ -7,7 +7,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
 
-add_subdirectory(src/domain)
+add_subdirectory(
+        src/domain
+        src/factories
+)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
