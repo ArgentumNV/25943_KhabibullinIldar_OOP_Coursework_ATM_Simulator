@@ -3,6 +3,7 @@ add_library(atm_domain STATIC
     Transaction.cpp
     DepositTransaction.cpp
     WithdrawTransaction.cpp
+    TransactionJournal.cpp
 )
 
 target_include_directories(atm_domain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

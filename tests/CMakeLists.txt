@@ -13,6 +13,7 @@ add_executable(atm_tests
     TransactionTests.cpp
     FactoryTests.cpp
     ATMServiceTests.cpp
+    TransactionJournalTests.cpp
 )
 
 target_include_directories(atm_tests PRIVATE
