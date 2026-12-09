@@ -15,6 +15,7 @@ add_executable(atm_tests
     ATMServiceTests.cpp
     TransactionJournalTests.cpp
     UserTests.cpp
+    BankDataTests.cpp
 )
 
 target_include_directories(atm_tests PRIVATE
