@@ -7,15 +7,15 @@
 
 #include "Account.hpp"
 #include "../factories/TransactionCreator.hpp"
+#include "../domain/TransactionJournal.hpp"
 
 namespace atm::services
 {
     /**
-     * @brief Coordinates deposit and withdraw operations
+     * @brief Coordinates account operations and records successful transactions
      *
-     * Selects the appropriate transaction creator, creates transactions
-     * and applies them to the associated Account. Financial invariants
-     * are enforced by Account
+     * Financial invariants are enforced by Account. The service uses
+     * transaction creators and stores successful operations in a journal.
      */
     class ATMService
     {
@@ -23,9 +23,10 @@ namespace atm::services
         /**
          * @brief Constructs a service for the specified account
          *
-         * @param account Account used by the service, it must outlive the service
+         * @param account Account used by the service
+         * @param journal Journal storing successful operations
          */
-        explicit ATMService(domain::Account &account);
+        explicit ATMService(domain::Account &account, domain::TransactionJournal &journal);
 
         /**
          * @brief Returns the current account balance
@@ -54,11 +55,21 @@ namespace atm::services
          */
         domain::OperationResult withdraw(std::int64_t amount) const;
 
+        /**
+         * @brief Returns the transaction history of the associated account
+         *
+         * @return New vector containing records for this account
+         */
+        std::vector<domain::TransactionRecord> history() const;
+
     private:
         domain::Account &account_; ///< A ref to the account the ATM is currently working with
 
+        domain::TransactionJournal &journal_; ///< A ref to the journal where completed transactions are recorded
+
         /**
          * @brief Creates and applies a transaction using the specified creator
+         *Adds a TransactionRecord to the journal only after successful execution.
          *
          * @param creator Factory used to create the transaction
          * @param amount Transaction amount in cents
