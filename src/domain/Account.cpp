@@ -2,23 +2,24 @@
 
 namespace atm::domain
 {
-    Account::Account(std::string id, std::int64_t balance)
-        : id_{std::move(id)}, balance_{balance}
+    Account::Account(std::string id, std::string ownerId, std::int64_t balance)
+        : id_{std::move(id)}, balance_{balance}, ownerId_{std::move(ownerId)}
     {
         if (id_.empty())
-        {
-            throw std::invalid_argument{"ID must not be empty"};
-        }
+            throw std::invalid_argument{"Account id must not be empty"};
 
         if (balance_ < 0)
-        {
-            throw std::invalid_argument{"Balance must not be negative"};
-        }
+            throw std::invalid_argument{"Account balance must not be negative"};
+
+        if (ownerId_.empty())
+            throw std::invalid_argument{"Account ownerId must not be empty"};
     }
 
     const std::string &Account::id() const noexcept { return id_; }
 
     std::int64_t Account::balance() const noexcept { return balance_; }
+
+    const std::string &Account::ownerId() const noexcept { return ownerId_; }
 
     OperationResult Account::withdraw(std::int64_t amount)
     {

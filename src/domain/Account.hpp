@@ -28,10 +28,12 @@ namespace atm::domain
         /**
          * @brief Construct a new Account object
          *
-         * @param id
-         * @param balance
+         * @param id Unique account identifier
+         * @param ownerId Id of the user owning this account
+         * @param balance Initial balance in cents, defaults to 0
+         * @throws std::invalid_argument If id or ownerId is empty, or balance is negative
          */
-        explicit Account(std::string id, std::int64_t balance = 0);
+        explicit Account(std::string id, std::string ownerId, std::int64_t balance = 0);
 
         /**
          * @brief Get the account id
@@ -46,6 +48,13 @@ namespace atm::domain
          * @return std::int64_t current balance in cents
          */
         std::int64_t balance() const noexcept;
+
+        /**
+         * @brief Get the id of the user owning this account
+         *
+         * @return const std::string& Owner user id
+         */
+        const std::string &ownerId() const noexcept;
 
         /**
          * @brief Withdraw money from account.
@@ -66,5 +75,6 @@ namespace atm::domain
     private:
         std::string id_;       ///< Account id
         std::int64_t balance_; ///< Current account balance in cents
+        std::string ownerId_;  ///< Id of user owning this account
     };
 } // namespace atm::domain

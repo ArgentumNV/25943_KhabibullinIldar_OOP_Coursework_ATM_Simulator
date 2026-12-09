@@ -23,7 +23,7 @@ TEST(TransactionTest, RejectsNonPositiveAmount)
 
 TEST(TransactionTest, DepositAddsMoneyToAccount)
 {
-    Account acc{"ID1", 1000};
+    Account acc{"ID1", "U1", 1000};
     DepositTransaction tx{250};
 
     EXPECT_EQ(tx.amount(), 250);
@@ -36,7 +36,7 @@ TEST(TransactionTest, DepositAddsMoneyToAccount)
 
 TEST(TransactionTest, WithdrawRemovesMoneyFromAccount)
 {
-    Account acc{"ID1", 1000};
+    Account acc{"ID1", "U1", 1000};
     WithdrawTransaction tx{400};
 
     EXPECT_EQ(tx.amount(), 400);
@@ -49,7 +49,7 @@ TEST(TransactionTest, WithdrawRemovesMoneyFromAccount)
 
 TEST(TransactionTest, WithdrawFailsOnInsufficientFunds)
 {
-    Account acc{"ID1", 100};
+    Account acc{"ID1", "U1", 100};
     WithdrawTransaction tx{150};
 
     const OperationResult res = tx.apply(acc);
@@ -59,7 +59,7 @@ TEST(TransactionTest, WithdrawFailsOnInsufficientFunds)
 
 TEST(TransactionTest, DepositOverflowRejected)
 {
-    Account acc{"ID1", 10};
+    Account acc{"ID1", "U1", 10};
     DepositTransaction tx{std::numeric_limits<std::int64_t>::max()};
 
     const OperationResult res = tx.apply(acc);

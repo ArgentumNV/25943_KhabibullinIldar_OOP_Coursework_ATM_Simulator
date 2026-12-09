@@ -55,7 +55,7 @@ TEST(FactoryTest, CreatedTransactionsRejectNonPositiveAmount)
 TEST(FactoryTest, CreatedTransactionAppliesToAccount)
 {
     const DepositCreator depositCreator;
-    Account acc{"ID1", 1000};
+    Account acc{"ID1", "U1", 1000};
 
     const OperationResult depositResult = depositCreator.create(250)->apply(acc);
     EXPECT_TRUE(depositResult.isSuccess());

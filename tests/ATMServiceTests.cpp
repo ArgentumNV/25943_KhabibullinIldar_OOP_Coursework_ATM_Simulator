@@ -8,7 +8,7 @@
 
 TEST(ATMServiceTest, ReturnsInitialAccountBalance)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -17,7 +17,7 @@ TEST(ATMServiceTest, ReturnsInitialAccountBalance)
 
 TEST(ATMServiceTest, DepositIncreasesBalance)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -30,7 +30,7 @@ TEST(ATMServiceTest, DepositIncreasesBalance)
 
 TEST(ATMServiceTest, WithdrawDecreasesBalance)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -42,7 +42,7 @@ TEST(ATMServiceTest, WithdrawDecreasesBalance)
 
 TEST(ATMServiceTest, SupportsSequentialOperations)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -55,7 +55,7 @@ TEST(ATMServiceTest, SupportsSequentialOperations)
 
 TEST(ATMServiceTest, WithdrawFailsWhenFundsAreInsufficient)
 {
-    atm::domain::Account acc{"ID1", 1000};
+    atm::domain::Account acc{"ID1", "U1", 1000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -68,7 +68,7 @@ TEST(ATMServiceTest, WithdrawFailsWhenFundsAreInsufficient)
 
 TEST(ATMServiceTest, DepositRejectsNonPositiveAmount)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -81,7 +81,7 @@ TEST(ATMServiceTest, DepositRejectsNonPositiveAmount)
 
 TEST(ATMServiceTest, WithdrawRejectsNonPositiveAmount)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -94,7 +94,7 @@ TEST(ATMServiceTest, WithdrawRejectsNonPositiveAmount)
 
 TEST(ATMServiceTest, WithdrawAllowsSpendingEntireBalance)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -106,7 +106,7 @@ TEST(ATMServiceTest, WithdrawAllowsSpendingEntireBalance)
 
 TEST(ATMServiceTest, WithdrawRejectsAmountOneCentAboveBalance)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -118,7 +118,7 @@ TEST(ATMServiceTest, WithdrawRejectsAmountOneCentAboveBalance)
 
 TEST(ATMServiceTest, DepositFailsOnOverflow)
 {
-    atm::domain::Account acc{"ID1", 10};
+    atm::domain::Account acc{"ID1", "U1", 10};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -130,7 +130,7 @@ TEST(ATMServiceTest, DepositFailsOnOverflow)
 
 TEST(ATMServiceTest, ReflectsAccountChanges)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -142,7 +142,7 @@ TEST(ATMServiceTest, ReflectsAccountChanges)
 
 TEST(ATMServiceTest, SuccessfulOperationsAreRecordedInJournal)
 {
-    atm::domain::Account acc{"ID1", 10000};
+    atm::domain::Account acc{"ID1", "U1", 10000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -169,7 +169,7 @@ TEST(ATMServiceTest, SuccessfulOperationsAreRecordedInJournal)
 
 TEST(ATMServiceTest, FailedOperationsAreNotRecordedInJournal)
 {
-    atm::domain::Account acc{"ID1", 1000};
+    atm::domain::Account acc{"ID1", "U1", 1000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service{acc, journal};
 
@@ -183,8 +183,8 @@ TEST(ATMServiceTest, FailedOperationsAreNotRecordedInJournal)
 
 TEST(ATMServiceTest, HistoryContainsOnlyOwnAccountRecords)
 {
-    atm::domain::Account acc1{"ID1", 10000};
-    atm::domain::Account acc2{"ID2", 20000};
+    atm::domain::Account acc1{"ID1", "U1", 10000};
+    atm::domain::Account acc2{"ID2", "U2", 20000};
     atm::domain::TransactionJournal journal;
     atm::services::ATMService service1{acc1, journal};
     atm::services::ATMService service2{acc2, journal};
