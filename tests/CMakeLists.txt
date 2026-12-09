@@ -16,6 +16,7 @@ add_executable(atm_tests
     TransactionJournalTests.cpp
     UserTests.cpp
     BankDataTests.cpp
+    AuthServiceTests.cpp
 )
 
 target_include_directories(atm_tests PRIVATE
@@ -26,6 +27,7 @@ target_link_libraries(atm_tests PRIVATE
     atm_services
     atm_factories
     atm_domain
+    atm_security
     GTest::gtest_main
 )
 
