@@ -1,5 +1,3 @@
-find_package(Qt6 REQUIRED COMPONENTS Core)
-
 add_library(atm_security STATIC
     Sha256PasswordHasher.cpp
     AuthService.cpp

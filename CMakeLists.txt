@@ -5,14 +5,12 @@ project(atm VERSION 0.0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 
 add_subdirectory(src/domain)
 add_subdirectory(src/factories)
 add_subdirectory(src/services)
 add_subdirectory(src/security)
-
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 
 add_executable(ATM
     src/main.cpp
