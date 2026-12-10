@@ -1,7 +1,7 @@
-find_package(OpenSSL REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 add_library(atm_security STATIC
-    Pbkdf2PasswordHasher.cpp
+    Sha256PasswordHasher.cpp
     AuthService.cpp
 )
 
@@ -9,4 +9,7 @@ target_include_directories(atm_security PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-target_link_libraries(atm_security PUBLIC OpenSSL::Crypto atm_domain)
+target_link_libraries(atm_security
+    PRIVATE Qt6::Core
+    PUBLIC atm_domain
+)

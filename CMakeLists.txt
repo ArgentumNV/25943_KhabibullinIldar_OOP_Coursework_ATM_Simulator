@@ -12,7 +12,7 @@ add_subdirectory(src/factories)
 add_subdirectory(src/services)
 add_subdirectory(src/security)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 
 add_executable(ATM
     src/main.cpp
