@@ -1,2 +1,63 @@
-# 25943_KhabibullinIldar_OOP_Coursework_ATM_Simulator
-Coursework on "Fundamentals of Object-Oriented Programming". A C++ ATM simulator that implements a training model of an ATM with user authentication, balance viewing, deposits, withdrawals, and a transaction log.
+# ATM Simulator
+
+Coursework on "Fundamentals of Object-Oriented Programming".
+
+A C++17 desktop ATM simulator with a Qt 6 Widgets interface. Users log in with a card number and PIN, select one of their accounts, make deposits and withdrawals, and view the transaction history of the selected account.
+
+## Features
+
+- Authentication by card number and PIN (salted SHA-256 via Qt Core)
+- Account selection and balance viewing
+- Deposits and withdrawals with input validation
+- Per-account transaction history stored in an in-memory journal
+
+## Requirements
+
+- CMake 3.16+
+- C++17 compiler
+- Qt 6 (Core and Widgets)
+
+## Build and Run
+
+Using the helper script:
+
+```bash
+./run.bash
+./build/atm_app
+```
+
+Or manually with CMake:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+./build/atm_app
+```
+
+## Demo Accounts
+
+| Card number | PIN | Accounts |
+|---|---|---|
+| `4276000000000001` | `1234` | 1 account |
+| `4276000000000002` | `5678` | 2 accounts |
+
+## Running Tests
+
+```bash
+./build/tests/atm_tests
+```
+
+Tests cover the domain model, transaction factories, services, authentication, journal, and account storage. They use GoogleTest and do not depend on the Qt GUI.
+
+## Project Structure
+
+```text
+src/
+├── main.cpp       # Entry point and demo data
+├── domain/        # Accounts, users, transactions, journal, bank storage
+├── factories/     # Transaction creators (Factory Method)
+├── services/      # ATMService: deposit/withdraw operations
+├── security/      # PasswordHasher interface, SHA-256 hasher, AuthService
+└── ui/            # Qt Widgets main window
+tests/             # GoogleTest unit and integration tests
+```
