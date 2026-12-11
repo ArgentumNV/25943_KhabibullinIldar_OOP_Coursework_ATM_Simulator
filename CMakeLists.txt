@@ -11,13 +11,13 @@ add_subdirectory(src/domain)
 add_subdirectory(src/factories)
 add_subdirectory(src/services)
 add_subdirectory(src/security)
+add_subdirectory(src/ui)
 
-add_executable(ATM
+add_executable(atm_app
     src/main.cpp
 )
 
-
-target_link_libraries(ATM PRIVATE atm_domain Qt6::Widgets)
+target_link_libraries(atm_app PRIVATE atm_ui Qt6::Widgets)
 
 include(CTest)
 # if (BUILD_TESTING)
