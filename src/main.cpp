@@ -1,8 +1,10 @@
 #include <QApplication>
+#include <QCoreApplication>
 
 #include "domain/BankData.hpp"
 #include "security/AuthService.hpp"
 #include "security/Sha256PasswordHasher.hpp"
+#include "ui/JsonStorage.hpp"
 #include "ui/MainWindow.hpp"
 
 namespace
@@ -24,15 +26,25 @@ int main(int argc, char *argv[])
     atm::security::Sha256PasswordHasher hasher;
     atm::security::AuthService authService{bankData, hasher};
 
-    addDemoUser(bankData, hasher, "U1", "Ivan Volkov", "42760001", "1234");
-    bankData.addAccount(atm::domain::Account{"A1", "U1", 500000});
+    const QString storagePath = QCoreApplication::applicationDirPath() + QStringLiteral("/bank_data.json");
+    if (!atm::ui::storage::load(bankData, storagePath))
+    {
+        addDemoUser(bankData, hasher, "U1", "Ivan Volkov", "42760001", "1234");
+        bankData.addAccount(atm::domain::Account{"A1", "U1", 500000});
 
-    addDemoUser(bankData, hasher, "U2", "Maria Smirnova", "42760002", "5678");
-    bankData.addAccount(atm::domain::Account{"A2", "U2", 100000});
-    bankData.addAccount(atm::domain::Account{"A3", "U2", 25050});
+        addDemoUser(bankData, hasher, "U2", "Maria Smirnova", "42760002", "5678");
+        bankData.addAccount(atm::domain::Account{"A2", "U2", 100000});
+        bankData.addAccount(atm::domain::Account{"A3", "U2", 25050});
+
+        atm::ui::storage::save(bankData, storagePath);
+    }
 
     atm::ui::MainWindow window{bankData, authService};
+    QObject::connect(&window, &atm::ui::MainWindow::dataChanged, &window, [&]()
+                     { atm::ui::storage::save(bankData, storagePath); });
     window.show();
 
-    return app.exec();
+    const int exitCode = app.exec();
+    atm::ui::storage::save(bankData, storagePath);
+    return exitCode;
 }

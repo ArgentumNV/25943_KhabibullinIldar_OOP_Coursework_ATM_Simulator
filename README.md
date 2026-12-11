@@ -38,8 +38,12 @@ cmake --build build
 
 | Card number | PIN | Accounts |
 |---|---|---|
-| `4276000000000001` | `1234` | 1 account |
-| `4276000000000002` | `5678` | 2 accounts |
+| `42760001` | `1234` | 1 account |
+| `42760002` | `5678` | 2 accounts |
+
+## Data Persistence
+
+Users, accounts, balances and transaction history are saved to `build/bank_data.json` after every successful operation and on exit. On the next launch the app loads this file; demo data is created only if the file is missing. Delete `build/bank_data.json` to reset to the initial demo state.
 
 ## Running Tests
 
@@ -58,6 +62,6 @@ src/
 ├── factories/     # Transaction creators (Factory Method)
 ├── services/      # ATMService: deposit/withdraw operations
 ├── security/      # PasswordHasher interface, SHA-256 hasher, AuthService
-└── ui/            # Qt Widgets main window
+└── ui/            # Qt Widgets main window and JSON storage
 tests/             # GoogleTest unit and integration tests
 ```

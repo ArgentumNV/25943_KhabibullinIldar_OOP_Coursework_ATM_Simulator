@@ -229,6 +229,8 @@ namespace atm::ui
         amountEdit_->clear();
         updateBalance();
         updateHistory();
+        if (result.isSuccess())
+            emit dataChanged();
     }
 
     void MainWindow::handleWithdraw()
@@ -244,6 +246,8 @@ namespace atm::ui
         amountEdit_->clear();
         updateBalance();
         updateHistory();
+        if (result.isSuccess())
+            emit dataChanged();
     }
 
     void MainWindow::updateBalance()

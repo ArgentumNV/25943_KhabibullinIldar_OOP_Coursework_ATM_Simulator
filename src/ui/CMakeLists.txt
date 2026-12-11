@@ -1,6 +1,8 @@
 add_library(atm_ui STATIC
     MainWindow.hpp
     MainWindow.cpp
+    JsonStorage.hpp
+    JsonStorage.cpp
 )
 
 set_target_properties(atm_ui PROPERTIES AUTOMOC ON)

@@ -127,6 +127,20 @@ namespace atm::domain
          */
         std::size_t accountCount() const noexcept;
 
+        /**
+         * @brief Returns all stored users (used for json)
+         *
+         * @return Constant reference to the users
+         */
+        const std::vector<User> &users() const noexcept { return users_; }
+
+        /**
+         * @brief Returns all stored accounts (used for json)
+         *
+         * @return Constant reference to the accounts
+         */
+        const std::vector<Account> &accounts() const noexcept { return accounts_; }
+
     private:
         std::vector<User> users_;       ///< Users of this bank
         std::vector<Account> accounts_; ///< Bank accounts

@@ -44,6 +44,12 @@ namespace atm::ui
         explicit MainWindow(domain::BankData &bankData, security::AuthService &authService,
                             QWidget *parent = nullptr);
 
+    signals:
+        /**
+         * @brief Emitted after a successful deposit or withdrawal
+         */
+        void dataChanged();
+
     private:
         QWidget *createLoginPage();
         QWidget *createAccountPage();
