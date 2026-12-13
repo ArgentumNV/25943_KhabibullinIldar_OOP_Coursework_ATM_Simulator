@@ -1,6 +1,9 @@
 find_package(GTest QUIET)
 if(NOT GTest_FOUND)
     include(FetchContent)
+    if(MSVC)
+        set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    endif()
     FetchContent_Declare(
         googletest
         URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
@@ -30,6 +33,8 @@ target_link_libraries(atm_tests PRIVATE
     atm_security
     GTest::gtest_main
 )
+
+atm_deploy_qt(atm_tests)
 
 include(GoogleTest)
 gtest_discover_tests(atm_tests)

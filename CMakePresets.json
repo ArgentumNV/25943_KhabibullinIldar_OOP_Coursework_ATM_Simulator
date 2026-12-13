@@ -1,0 +1,72 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 16,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "ubuntu-release",
+      "displayName": "Ubuntu Release (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ubuntu-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "visual-studio-2022",
+      "displayName": "Windows Visual Studio 2022 (x64)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/windows-vs2022",
+      "cacheVariables": {
+        "BUILD_TESTING": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ubuntu-release",
+      "configurePreset": "ubuntu-release"
+    },
+    {
+      "name": "visual-studio-2022-debug",
+      "configurePreset": "visual-studio-2022",
+      "configuration": "Debug"
+    },
+    {
+      "name": "visual-studio-2022-release",
+      "configurePreset": "visual-studio-2022",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "ubuntu-release",
+      "configurePreset": "ubuntu-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "visual-studio-2022-debug",
+      "configurePreset": "visual-studio-2022",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "visual-studio-2022-release",
+      "configurePreset": "visual-studio-2022",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
