@@ -11,12 +11,6 @@ A C++17 desktop ATM simulator with a Qt 6 Widgets interface. Users log in with a
 - Deposits and withdrawals with input validation
 - Per-account transaction history stored in an in-memory journal
 
-## Requirements
-
-- CMake 3.16+
-- C++17 compiler
-- Qt 6 (Core and Widgets)
-
 ## Build and Run
 
 ### Ubuntu
@@ -58,10 +52,10 @@ You can also open `build/windows-vs2022/atm.sln` in Visual Studio, set `atm_app`
 
 ## Demo Accounts
 
-| Card number | PIN | Accounts |
-|---|---|---|
-| `42760001` | `1234` | 1 account |
-| `42760002` | `5678` | 2 accounts |
+| Card number | PIN    | Accounts   |
+| ----------- | ------ | ---------- |
+| `42760001`  | `1234` | 1 account  |
+| `42760002`  | `5678` | 2 accounts |
 
 ## Data Persistence
 
